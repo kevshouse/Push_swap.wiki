@@ -1,4 +1,4 @@
-Below are the Mermaid diagrams representing the two stacks (A and B) and the various operation functions used in the Push_swap project.
+## Below are the Mermaid diagrams representing the two stacks (A and B) and the various operation functions used in the Push_swap project.
 
 1. Stack Representation
 ```mermaid
@@ -73,12 +73,13 @@ graph TD
     A -->|After rra| A4[1]
     A -->|After rra| A5[4]
 ```
-Summary of Diagrams
-Stack Representation: Shows the initial state of stacks A and B.
-Push Operation: Illustrates how an element is pushed from stack A to stack B.
-Swap Operation: Demonstrates how the top two elements of stack A are swapped.
-Rotate Operation: Displays how the elements of stack A are rotated upwards.
-Reverse Rotate Operation: Shows how the elements of stack A are rotated downwards.
+## Summary of Diagrams
+*** Stack Representation:** Shows the initial state of stacks A and B.
+* **Push Operation:** Illustrates how an element is pushed from stack A to stack B.
+* **Swap Operation:** Demonstrates how the top two elements of stack A are swapped.
+* **Rotate Operation:** Displays how the elements of stack A are rotated upwards.
+* **Reverse Rotate Operation:** Shows how the elements of stack A are rotated downwards.
+
 These diagrams provide a clear visual representation of the stacks and the operations performed on them in the Push_swap project.
 
 

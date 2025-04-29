@@ -55,3 +55,5 @@ first and second are temporary pointers to the first and second nodes.
 *  Three+ Elements: Swaps the first two, leaving the rest unchanged.
 ### Why This Works
 By re-linking the next pointers of the first two nodes, the function effectively swaps their positions in constant time (O(1)), making it very efficient. This is a fundamental operation for sorting algorithms like those used in the push_swap project.
+### However! This code is not DRY or Modular.
+The above shows code that manipulates stack a only. Presumably we have to wright it all again if we need to manipulate a b stack, etc.

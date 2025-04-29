@@ -12,7 +12,8 @@ Code Explanation
 
 void sa(t_stack *a)
 {
-    if (a->top && a->top->next) { // Check if there are at least 2 nodes
+    if (a->top && a->top->next)
+    { // Check if there are at least 2 nodes
         t_node *first = a->top;   // Save the first node (e.g., value 3)
         t_node *second = first->next; // Save the second node (e.g., value 1)
 

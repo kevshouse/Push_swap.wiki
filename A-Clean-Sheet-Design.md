@@ -473,4 +473,63 @@ int main(int argc, char **argv)
 }
 ```
 ### Key Architecture Features:
-Encapsulation Layers
+
+#### Encapsulation Layers
+
+```mermaid
+
+graph TD
+    A[main.c] -->|uses| B[sorting_machine.h]
+    B -->|depends on| C[stack_machine.h]
+    C -->|internal details| D[stack_machine_internal.h]
+   
+```
+#### Type Safety
+* All stack operations use t_machine opaque pointer
+* Internal node structure hidden from sorting algorithms
+* Custom boolean type prevents conflicts
+
+Error Handling
+
+```c
+// In stack_machine_internal.h
+struct s_machine {
+    ...
+    t_bool          error_state; // FT_TRUE if error occurs
+};
+
+// Usage in implementation
+if (invalid_condition) {
+    m->error_state = FT_TRUE;
+    return;
+}
+```
+Norm Compliance
+
+All headers have proper guards
+Typedefs use t_ prefix
+No forbidden functions/headers
+Functions under 25 lines
+```bash
+File Structure
+project/
+├── includes/
+│   ├── ft_bool.h
+│   ├── stack_machine.h
+│   ├── stack_machine_internal.h
+│   └── sorting_machine.h
+├── src/
+│   ├── stack_machine/
+│   │   ├── operations/
+│   │   │   ├── push.c
+│   │   │   ├── swap.c
+│   │   │   └── rotate.c
+│   │   └── initialization.c
+│   ├── sorting_machine/
+│   │   ├── control.c
+│   │   └── algorithms/
+│   └── main.c
+└── libft/
+    └── ...
+```
+_**This architecture ensures strict separation of concerns while maintaining 42's coding standards. The sorting algorithms only interact with the stack through the public interface, and internal stack details remain completely hidden.**_

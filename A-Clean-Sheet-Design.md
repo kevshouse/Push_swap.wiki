@@ -1,0 +1,160 @@
+Here's a consolidated markdown file with all components. You can download it here (replace URL with actual file host):
+
+markdown
+# Push Swap - 42 Project Architecture Guide
+
+## Project Structure
+```text
+push_swap/
+├── includes/
+│   ├── sorting_machine.h    # Public sorting interface
+│   ├── stack_machine.h      # Public stack operations
+│   └── stack_machine_internal.h # Private stack details
+├── src/
+│   ├── main.c               # Entry point
+│   ├── stack_machine/
+│   │   ├── operations/      # Operation implementations
+│   │   ├── utils/           # Helper functions
+│   │   └── init.c           # Stack initialization
+│   └── sorting_machine/
+│       ├── control.c        # Algorithm controller
+│       └── algorithms/      # Sorting strategies
+└── libft/                   # Custom library
+Core Architecture Diagram
+
+```mermaid
+graph TD
+    A[main] -->|initializes| B[stack_machine]
+    B -->|provides API| C[sorting_machine]
+    C -->|uses operations| B
+    D[stack_machine_internal] -.hidden.-> B
+    style D fill:#f9f,stroke:#333,stroke-width:2px
+Header Definitions
+stack_machine.h
+```
+c
+#ifndef STACK_MACHINE_H
+# define STACK_MACHINE_H
+
+typedef struct s_machine t_machine;
+
+// Initialization
+t_machine*  stack_machine_init(int argc, char **argv);
+void        stack_machine_free(t_machine *m);
+
+// Stack Operations
+void        sa(t_machine *m);
+void        pb(t_machine *m);
+void        ra(t_machine *m);
+// ... all 11 operations
+
+// State Inspection
+int         stack_size(t_machine *m);
+bool        stack_is_sorted(t_machine *m);
+
+#endif
+sorting_machine.h
+c
+#ifndef SORTING_MACHINE_H
+# define SORTING_MACHINE_H
+
+# include "stack_machine.h"
+
+// Public Sorting Interface
+void        sorting_control(t_machine *m);
+
+#endif
+Main Program Structure
+c
+#include "sorting_machine.h"
+
+int main(int argc, char **argv) 
+{
+    t_machine *machine;
+    
+    if (argc < 2) return 0;
+    
+    machine = stack_machine_init(argc, argv);
+    if (!machine) return 1;
+    
+    sorting_control(machine);
+    stack_machine_print_ops(machine);
+    stack_machine_free(machine);
+    return 0;
+}
+Algorithm Selection Flow
+Diagram
+Code
+graph LR
+    A[Input Size] --> B{Choose Algorithm}
+    B -->|<=5| C[Hardcoded Sort]
+    B -->|6-100| D[Hybrid Sort]
+    B -->|>100| E[Radix Sort]
+    C --> F[Execute]
+    D --> F
+    E --> F
+Makefile Template
+makefile
+NAME = push_swap
+SRC = src/main.c \
+      src/stack_machine/*.c \
+      src/sorting_machine/*.c
+LIBFT = libft/libft.a
+
+all: $(NAME)
+
+$(NAME): $(SRC) $(LIBFT)
+    cc -Wall -Wextra -Werror -Iincludes $^ -o $@
+
+clean:
+    make -C libft clean
+
+fclean: clean
+    rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
+Key Features
+Encapsulation
+
+Strict visibility control between components
+
+Internal stack details hidden from sorting algorithms
+
+Performance
+
+Radix sort for large datasets
+
+Hybrid approach for medium sizes
+
+Optimal hardcoded solutions for small stacks
+
+Error Handling
+
+c
+void stack_machine_error(t_machine *m) {
+    ft_putstr_fd("Error\n", STDERR_FILENO);
+    stack_machine_free(m);
+    exit(EXIT_FAILURE);
+}
+Input Validation
+
+Integer range checking
+
+Duplicate detection
+
+Proper quoted argument handling
+
+Benchmark Targets
+Input Size	Operation Limit
+100	<700 ops
+500	<5500 ops
+
+To use this template:
+1. Create new files using the provided code blocks
+2. Maintain strict header inclusion discipline
+3. Implement algorithm-specific logic in sorting_machine/algorithms/
+4. Add error checking to all stack operations
+
+This architecture ensures Norm compliance while providing an optimized solution that meets all project requirements.

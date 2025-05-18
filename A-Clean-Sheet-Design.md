@@ -1,6 +1,5 @@
 Here's a consolidated markdown file with all components. You can download it here (replace URL with actual file host):
 
-markdown
 # Push Swap - 42 Project Architecture Guide
 
 ## Project Structure
@@ -19,7 +18,9 @@ push_swap/
 │   └── sorting_machine/
 │       ├── control.c        # Algorithm controller
 │       └── algorithms/      # Sorting strategies
-└── libft/                   # Custom library
+└── libft/   
+              # Custom library
+```  
 Core Architecture Diagram
 
 ```mermaid
@@ -30,9 +31,11 @@ graph TD
     D[stack_machine_internal] -.hidden.-> B
     style D fill:#f9f,stroke:#333,stroke-width:2px
 Header Definitions
-stack_machine.h
 ```
-c
+
+stack_machine.h
+
+```c
 #ifndef STACK_MACHINE_H
 # define STACK_MACHINE_H
 
@@ -53,6 +56,8 @@ int         stack_size(t_machine *m);
 bool        stack_is_sorted(t_machine *m);
 
 #endif
+
+```
 sorting_machine.h
 c
 #ifndef SORTING_MACHINE_H

@@ -343,3 +343,134 @@ graph LR
 1. Safe error handling through utility layer
 1. Modular components for easy maintenance
 
+***
+```bash
+project/
+├── includes/
+│   ├── ft_bool.h
+│   ├── stack_machine.h
+│   ├── stack_machine_internal.h
+│   └── sorting_machine.h
+├── src/
+│   ├── stack_machine/
+│   │   ├── operations/
+│   │   │   ├── push.c
+│   │   │   ├── swap.c
+│   │   │   └── rotate.c
+│   │   └── initialization.c
+│   ├── sorting_machine/
+│   │   ├── control.c
+│   │   └── algorithms/
+│   └── main.c
+└── libft/
+    └── ...
+```
+a norm-compliant header structure for your push_swap project with custom boolean handling and proper encapsulation:
+
+1. ft_bool.h (Project-wide Boolean)
+```c
+#ifndef FT_BOOL_H
+# define FT_BOOL_H
+
+typedef enum e_bool {
+    FT_FALSE,
+    FT_TRUE
+} t_bool;
+
+#endif
+```
+2. stack_machine.h (Public Interface)
+```c
+#ifndef STACK_MACHINE_H
+# define STACK_MACHINE_H
+
+# include "ft_bool.h"
+
+typedef struct s_machine t_machine;
+
+// Initialization/Cleanup
+t_machine  *stack_machine_init(int argc, char **argv);
+void        stack_machine_free(t_machine *m);
+
+// Core Operations
+void        sa(t_machine *m);
+void        sb(t_machine *m);
+void        pa(t_machine *m);
+void        pb(t_machine *m);
+void        ra(t_machine *m);
+void        rb(t_machine *m);
+void        rr(t_machine *m);
+void        rra(t_machine *m);
+void        rrb(t_machine *m);
+void        rrr(t_machine *m);
+
+// Stack Inspection
+t_bool      stack_is_sorted(t_machine *m);
+int         stack_size_a(t_machine *m);
+int         stack_size_b(t_machine *m);
+
+#endif
+3. stack_machine_internal.h (Private Implementation)
+c
+#ifndef STACK_MACHINE_INTERNAL_H
+# define STACK_MACHINE_INTERNAL_H
+
+# include "ft_bool.h"
+
+typedef struct s_node {
+    int             value;
+    struct s_node   *prev;
+    struct s_node   *next;
+} t_node;
+
+typedef struct s_stack {
+    t_node          *top;
+    t_node          *bottom;
+    int             size;
+} t_stack;
+
+struct s_machine {
+    t_stack         a;
+    t_stack         b;
+    t_bool          error_state;
+};
+
+// Internal Helpers
+t_bool      validate_input(char **args);
+t_node      *create_node(int value);
+void        stack_add_front(t_stack *s, t_node *new);
+void        stack_clear(t_stack *s);
+
+#endif
+```
+4. sorting_machine.h (Algorithm Interface)
+```c
+#ifndef SORTING_MACHINE_H
+# define SORTING_MACHINE_H
+
+# include "stack_machine.h"
+
+void        sorting_control(t_machine *m);
+
+#endif
+```
+5. main.c Usage Example
+```c
+#include "sorting_machine.h"
+
+int main(int argc, char **argv)
+{
+    t_machine *machine;
+
+    if (argc < 2)
+        return (0);
+    machine = stack_machine_init(argc, argv);
+    if (!machine)
+        return (1);
+    sorting_control(machine);
+    stack_machine_free(machine);
+    return (0);
+}
+```
+### Key Architecture Features:
+Encapsulation Layers

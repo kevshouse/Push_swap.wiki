@@ -3,7 +3,7 @@ Here's a consolidated markdown file with all components. You can download it her
 # Push Swap - 42 Project Architecture Guide
 
 ## Project Structure
-```text
+```tree
 push_swap/
 ├── includes/
 │   ├── sorting_machine.h    # Public sorting interface
@@ -127,22 +127,15 @@ re: fclean all
 .PHONY: all clean fclean re
 
 ```
-Key Features
-Encapsulation
-
-Strict visibility control between components
-
-Internal stack details hidden from sorting algorithms
-
-Performance
-
-Radix sort for large datasets
-
-Hybrid approach for medium sizes
-
-Optimal hardcoded solutions for small stacks
-
-Error Handling
+**Key Features**
+* Encapsulation
+*     Strict visibility control between components
+* Internal stack details hidden from sorting algorithms
+*     Performance
+* Radix sort for large datasets
+*     Hybrid approach for medium sizes
+* Optimal hardcoded solutions for small stacks
+*     Error Handling
 
 ```c
 void stack_machine_error(t_machine *m) {
@@ -152,13 +145,10 @@ void stack_machine_error(t_machine *m) {
 }
 
 ```
-Input Validation
-
-Integer range checking
-
-Duplicate detection
-
-Proper quoted argument handling
+**Input Validation**
+**Integer range checking**
+**Duplicate detection**
+**Proper quoted argument handling**
 
 Benchmark Targets
 Input Size	Operation Limit
@@ -214,3 +204,142 @@ classDiagram
     note for Algorithm "Polymorphic interface\nHidden from main()"
 
 ```
+** Key components:**
+
+*    Public Interface (StackMachine):
+*    Methods exposed to sorting machine
+*    Handles initialization/cleanup
+*    Provides stack operations and inspection
+*    Internal Implementation (InternalStack):
+*    Manages actual stack structures
+*    Contains core operation logic
+*    Never directly accessed externally
+
+Data Structures:
+
+* Stack: Manages nodes with size tracking
+* Node: Basic doubly-linked list element
+
+Helpers:
+
+* Input validation/parsing
+* Error handling utilities
+* Memory management helpers
+
+
+### Here's a Mermaid class diagram for the Stack Machine architecture and its interfaces:
+```mermaid
+classDiagram
+    direction TB
+
+    class StackMachine {
+        <<Public Interface>>
+        +init(argc, argv) StackMachine*
+        +free(machine*)
+        +sa()
+        +sb()
+        +pa()
+        +pb()
+        +ra()
+        +rb()
+        +rra()
+        +rrb()
+        +get_top_a() int
+        +get_size_a() int
+        +is_sorted() bool
+    }
+
+    class InternalStack {
+        <<Internal Implementation>>
+        -Stack a
+        -Stack b
+        -t_node* create_node(int value)
+        -void stack_rotate(Stack* s)
+        -void stack_rev_rotate(Stack* s)
+        -void stack_swap(Stack* s)
+        -void stack_push(Stack* src, Stack* dst)
+    }
+
+    class Stack {
+        <<Internal Structure>>
+        -top: Node*
+        -bottom: Node*
+        -size: int
+        +add_front(int value)
+        +add_back(int value)
+        +clear()
+    }
+
+    class Node {
+        <<Internal Structure>>
+        -value: int
+        -prev: Node*
+        -next: Node*
+    }
+
+    note for StackMachine "Public API exposed to sorting machine\nMaintains state through InternalStack"
+    note for InternalStack "Hidden implementation details\nContains actual stack operations"
+    note for Stack "Doubly-linked list container\nNever exposed externally"
+    note for Node "Basic stack element\nOnly manipulated through Stack methods"
+
+    StackMachine --> InternalStack : contains
+    InternalStack --> Stack : manages
+    Stack --> Node : contains
+    InternalStack ..> Stack : uses operations
+    InternalStack ..> Node : creates/destroys
+
+    class Helpers {
+        <<Internal Utilities>>
+        +validate_input()
+        +parse_args()
+        +is_duplicate()
+        +handle_error()
+    }
+
+    InternalStack ..> Helpers : uses
+
+```
+
+**Visibility Flow**
+
+```mermaid
+graph LR
+    A[Sorting Machine] -->|Only accesses| B[StackMachine Public API]
+    B -->|Manages| C[InternalStack]
+    C -->|Uses| D[Helpers]
+    C -->|Contains| E[Stack/Node Structures]
+    style B stroke:#green,stroke-width:2px
+    style C stroke:#red,stroke-dasharray:5 5
+    style E stroke:#red,stroke-dasharray:5 5
+```
+### *    Key components:
+
+* Public Interface (StackMachine):
+* Methods exposed to sorting machine
+* Handles initialization/cleanup
+* Provides stack operations and inspection
+* Internal Implementation (InternalStack):
+* Manages actual stack structures
+* Contains core operation logic
+
+**Never directly accessed externally**
+
+### Data Structures:
+
+* Stack: Manages nodes with size tracking
+* Node: Basic doubly-linked list element
+
+### Helpers:
+
+* Input validation/parsing
+* Error handling utilities
+* Memory management helpers
+
+    **This architecture ensures:**
+
+1. Strict separation between public interface and internal implementation
+1. Complete encapsulation of stack data structures
+1. Clear boundaries for Norm compliance
+1. Safe error handling through utility layer
+1. Modular components for easy maintenance
+

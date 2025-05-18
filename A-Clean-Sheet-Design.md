@@ -21,7 +21,7 @@ push_swap/
 └── libft/   
               # Custom library
 ```  
-Core Architecture Diagram
+### Core Architecture Diagram
 
 ```mermaid
 graph TD
@@ -29,9 +29,8 @@ graph TD
     B -->|provides API| C[sorting_machine]
     C -->|uses operations| B
     D[stack_machine_internal] -.hidden.-> B
-    style D fill:#f9f,stroke:#333,stroke-width:2px
-Header Definitions
 ```
+
 
 stack_machine.h
 
@@ -59,7 +58,7 @@ bool        stack_is_sorted(t_machine *m);
 
 ```
 sorting_machine.h
-c
+```c
 #ifndef SORTING_MACHINE_H
 # define SORTING_MACHINE_H
 
@@ -69,8 +68,9 @@ c
 void        sorting_control(t_machine *m);
 
 #endif
+```
 Main Program Structure
-c
+```c
 #include "sorting_machine.h"
 
 int main(int argc, char **argv) 
@@ -87,19 +87,24 @@ int main(int argc, char **argv)
     stack_machine_free(machine);
     return 0;
 }
+```
 Algorithm Selection Flow
 Diagram
-Code
+```mermaid
 graph LR
     A[Input Size] --> B{Choose Algorithm}
     B -->|<=5| C[Hardcoded Sort]
     B -->|6-100| D[Hybrid Sort]
-    B -->|>100| E[Radix Sort]
+    B -->|\>100| E[Radix Sort]
     C --> F[Execute]
     D --> F
     E --> F
+
+```
 Makefile Template
+```c
 makefile
+
 NAME = push_swap
 SRC = src/main.c \
       src/stack_machine/*.c \
@@ -120,6 +125,8 @@ fclean: clean
 re: fclean all
 
 .PHONY: all clean fclean re
+
+```
 Key Features
 Encapsulation
 
@@ -137,12 +144,14 @@ Optimal hardcoded solutions for small stacks
 
 Error Handling
 
-c
+```c
 void stack_machine_error(t_machine *m) {
     ft_putstr_fd("Error\n", STDERR_FILENO);
     stack_machine_free(m);
     exit(EXIT_FAILURE);
 }
+
+```
 Input Validation
 
 Integer range checking
@@ -162,4 +171,46 @@ To use this template:
 3. Implement algorithm-specific logic in sorting_machine/algorithms/
 4. Add error checking to all stack operations
 
-This architecture ensures Norm compliance while providing an optimized solution that meets all project requirements.
+## This architecture ensures Norm compliance while providing an optimized solution that meets all project requirements.
+Mermaid Diagram: Sorting Machine Architecture
+```mermaid
+classDiagram
+    direction LR
+
+    class SortingController {
+        +control(t_machine *m)
+        -decide_algorithm(size: int) Algorithm
+    }
+
+    class Algorithm {
+        <<interface>>
+        +execute(t_machine *m)
+    }
+
+    class SmallSort {
+        +execute(t_machine *m)
+        -sort_3()
+        -sort_5()
+    }
+
+    class HybridSort {
+        +execute(t_machine *m)
+        -partition_chunks()
+        -optimized_insertion()
+    }
+
+    class RadixSort {
+        +execute(t_machine *m)
+        -calculate_max_bits()
+        -sort_by_bit(bit: int)
+    }
+
+    SortingController --> Algorithm : dispatches
+    Algorithm <|-- SmallSort
+    Algorithm <|-- HybridSort
+    Algorithm <|-- RadixSort
+
+    note for SortingController "Encapsulated switching logic\nExposed only through control()"
+    note for Algorithm "Polymorphic interface\nHidden from main()"
+
+```
